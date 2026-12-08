@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="light">
+<title>Growth Audit — Asana Rebel</title>
+<meta name="description" content="The Asana Rebel paywall, rebuilt to open on the goal each member picked and the promise of the ad they saw, with your own user study at the decision point, the year priced per month and a button that says what it charges. A growth audit by Adapty.">
+<link rel="icon" href="img/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* Shell: asanarebel.com — dark split photo hero, Lato 900 uppercase with 2px tracking, white outline pills; the app's #43CB8D green as the one accent.
+   Phone: the Asana Rebel paywall — photo carousel on top, centred title, two plan cards side by side with a green SAVE badge, the green Continue button. */
+:root{
+  color-scheme:only light;
+  --ink:#1C1C1E; --ink-soft:#333336; --muted:#6B6B70; --faint:#E3E3E6; --line:rgba(28,28,30,.09);
+  --soft:#F7F7F7; --cream:#F2F2F2; --cream2:#E9E9EA; --white:#FFFFFF;
+  --acc:#43CB8D; --acc-d:#1E9E66; --acc-lift:#36B87C; --acc-soft:#EAFBF1;
+  --f:'Lato',-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink-soft);background:var(--white);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,video{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+.caps{text-transform:uppercase;letter-spacing:.14em;font-weight:900;font-size:12.5px}
+
+/* ---- top bar: frosted pill with the asana rebel mark ---- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 10px 0 20px;height:60px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:32px;border:1px solid #E6E6E8;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+@media(max-width:700px){.nav-in{padding:0 8px 0 14px;gap:8px}}
+.logo-ar{height:24px;width:auto;flex:none}
+@media(max-width:400px){.logo-ar{height:19px}}
+.nav-in .sep{width:1px;height:20px;background:var(--faint)}
+.nav-in .lbl{font-size:15px;color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.nav-in .sep,.nav-in .lbl{display:none}}
+.tabs{margin-left:auto;display:flex;gap:2px;background:var(--cream);border-radius:999px;padding:3px}
+.tabs button{height:38px;padding:0 16px;border-radius:999px;font-size:15.5px;font-weight:700;color:var(--muted)}
+@media(max-width:400px){.tabs button{padding:0 11px;font-size:14.5px}}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,20,.12)}
+.demo{height:44px;padding:0 22px;border-radius:32px;background:var(--acc);color:#fff;font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.demo:hover{background:var(--acc-lift)}
+@media(max-width:560px){.nav .demo{display:none}}
+.view{display:none}.view.on{display:block}
+
+/* ======================= OVERVIEW ======================= */
+/* hero: asanarebel.com's split photo, with your green goal bubbles drifting across it */
+.hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;min-height:860px;display:flex;align-items:flex-end;background:#151311;color:#fff}
+.hero-ph{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.hero-ph div{background-size:cover;background-position:center 30%}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,12,.55) 0,rgba(15,13,12,.35) 35%,rgba(15,13,12,.88) 100%);pointer-events:none}
+.bubs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.bub{position:absolute;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.2;padding:12px;font-weight:700;background:var(--b);color:var(--t);box-shadow:0 10px 30px rgba(0,0,0,.28);animation:bob var(--d) ease-in-out infinite alternate}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+@media(max-width:900px){.bubs{display:none}}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;padding-top:180px;padding-bottom:56px}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-in{grid-template-columns:1fr;padding-top:130px;padding-bottom:36px}}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-weight:900;font-size:12.5px;color:rgba(255,255,255,.75)}
+.hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04;font-weight:900;letter-spacing:.02em;text-transform:uppercase;margin-top:18px;max-width:820px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);line-height:1.6;margin-top:22px;max-width:660px;color:rgba(255,255,255,.88)}
+.cta-row{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-w{height:52px;padding:0 28px;border-radius:32px;background:var(--acc);color:#fff;font-size:14.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.btn-w:hover{background:var(--acc-lift)}
+.btn-o{height:52px;padding:0 24px;border-radius:32px;border:2px solid rgba(255,255,255,.9);color:#fff;font-size:14.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{background:rgba(255,255,255,.12)}
+.byline{margin-top:16px;font-size:14.5px;color:rgba(255,255,255,.66)}
+.fan{position:relative;height:470px}
+.fan img{position:absolute;width:210px;aspect-ratio:1242/2208;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.fan .j{width:88px;height:88px;border-radius:22px;aspect-ratio:auto;left:40%;bottom:-6px;z-index:4}
+@media(max-width:900px){.fan{height:330px}.fan img{width:140px;border-radius:13px}.fan .j{width:62px;height:62px;border-radius:15px}}
+
+.stats{margin:12px 12px 0;border-radius:20px;background:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:42px;font-weight:900;letter-spacing:-.01em;line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;color:var(--acc)}
+.stat span{display:block;font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.38}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat b{font-size:32px}}
+
+.sec{padding:96px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+.sec-h{font-size:clamp(30px,3.9vw,46px);line-height:1.1;font-weight:900;letter-spacing:-.005em;max-width:960px;color:var(--ink)}
+.sec-h b{font-weight:900;color:var(--acc-d)}
+.sec-p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:780px}
+.kick{text-transform:uppercase;letter-spacing:.16em;font-weight:900;font-size:12.5px;color:var(--acc-d);margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.flowp{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.flowp div{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--ink-soft);line-height:1.45}
+.flowp i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:900;margin-top:0}
+.flowp b{font-weight:700;color:var(--ink)}
+.flowp .k2{text-transform:uppercase;letter-spacing:.14em;font-weight:900;font-size:12px;color:var(--muted);margin-top:8px}
+.note{background:var(--cream);border-radius:16px;padding:22px 24px}
+.note h4{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.note h4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px}
+.note p{font-size:15.5px;color:var(--muted);line-height:1.55}
+.note+.note{margin-top:10px}
+
+/* your ads */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+@media(max-width:860px){.entries{grid-template-columns:1fr}}
+.ent{background:var(--cream);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;transition:background .15s}
+.ent:hover{background:var(--cream2)}
+.ent .pv{height:420px;border-radius:14px;overflow:hidden;position:relative;background:#000}
+.ent .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ent .pv .tag{position:absolute;left:10px;top:10px;z-index:2;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:6px 8px;border-radius:6px}
+.ent .pv .bot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 12px 12px;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));color:#fff;display:flex;align-items:center;gap:9px}
+.ent .pv .bot img{width:30px;height:30px;border-radius:8px}
+.ent .pv .bot b{font-size:13.5px;display:block;line-height:1.2}.ent .pv .bot small{font-size:11.5px;opacity:.8}
+.ent .pv .bot span.in{margin-left:auto;height:28px;padding:0 12px;border-radius:6px;background:rgba(255,255,255,.22);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.ent .strip{width:100%;border-radius:10px}
+.ent h4{font-size:18px;font-weight:900;color:var(--ink);line-height:1.3}
+.ent h4 small{display:block;font-size:14.5px;font-weight:400;color:var(--muted);margin-top:4px;font-style:italic}
+.ent .meta{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.ent dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;line-height:1.4}
+.ent dt{color:var(--muted);font-weight:700;white-space:nowrap}
+.ent dd{color:var(--ink-soft)}
+.ent u{font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-d);text-underline-offset:4px;text-decoration-color:rgba(30,158,102,.35)}
+.asa{margin-top:16px;font-size:14.5px;color:var(--muted);max-width:900px}
+
+/* the five ideas */
+.list{margin-top:40px;display:flex;flex-direction:column;max-width:980px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 6px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s}
+.it:hover{background:var(--soft)}
+@media(max-width:600px){.it{grid-template-columns:40px 1fr;gap:10px}}
+.it .em{font-size:26px;font-weight:900;color:var(--acc)}
+.it h3{font-size:22px;font-weight:900;line-height:1.28;color:var(--ink)}
+.it p{font-size:16px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:780px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+.out{display:inline-flex;align-items:baseline;gap:8px;background:var(--acc-soft);color:#167A4E;padding:5px 12px;border-radius:999px;font-weight:900;font-size:15px}
+.out small{font-weight:700;font-size:13px}
+.see{font-size:15px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* the outcome */
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(max-width:860px){.outc{grid-template-columns:1fr}}
+.osh{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;background:#151311 url(img/site-male.jpg) center 25%/cover}
+.osh::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,12,.15) 0,rgba(15,13,12,.92) 72%)}
+.osh>*{position:relative;z-index:2}
+.osh .k{text-transform:uppercase;letter-spacing:.16em;font-weight:900;font-size:12px;color:rgba(255,255,255,.75)}
+.osh h3{font-size:30px;font-weight:900;margin-top:8px;line-height:1.15;max-width:470px}
+.osh .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.osh .nums div{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 20px;min-width:130px;backdrop-filter:blur(6px)}
+.osh .nums b{display:block;font-size:40px;font-weight:900;line-height:1;color:var(--acc)}
+.osh .nums span{font-size:14px;color:rgba(255,255,255,.86)}
+.osh .cap{font-size:15px;color:rgba(255,255,255,.82);margin-top:18px;line-height:1.5;max-width:470px}
+.dos{display:flex;flex-direction:column;gap:12px}
+.do{background:var(--cream);border-radius:20px;padding:24px 26px;flex:1}
+.do .k{text-transform:uppercase;letter-spacing:.16em;font-weight:900;font-size:12px;color:var(--acc-d);margin-bottom:6px}
+.do h4{font-size:21px;font-weight:900;color:var(--ink)}
+.do p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.endcta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn-k{height:54px;padding:0 30px;border-radius:32px;background:var(--acc);color:#fff;font-size:14.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center}
+.btn-k:hover{background:var(--acc-lift)}
+.btn-l{height:54px;padding:0 26px;border-radius:32px;border:2px solid var(--ink);color:var(--ink);font-size:14.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;text-decoration:none}
+.foot{font-size:13.5px;color:var(--muted);line-height:1.6;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:36px}
+
+/* ======================= PROTOTYPE VIEW ======================= */
+.pwv{padding-top:48px;padding-bottom:70px}
+.pwv>h1{font-size:clamp(32px,4.3vw,54px);font-weight:900;line-height:1.06;color:var(--ink)}
+.pwv>h1 b{font-weight:900;color:var(--acc-d)}
+.pwv .sub{font-size:18px;color:var(--muted);margin-top:14px;max-width:900px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,20,.12)}
+.wt{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.wt.on{background:var(--acc-d)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps button{height:44px;padding:0 18px;border-radius:999px;background:var(--cream);font-size:15.5px;font-weight:700;color:var(--ink-soft);transition:all .15s}
+.steps button:hover{background:var(--cream2)}
+.steps button.on{background:var(--ink);color:#fff}
+.steps button.td{background:#fff;box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--muted)}
+.steps button.td.on{background:var(--muted);color:#fff;box-shadow:none}
+.stcap{margin-top:14px;font-size:16px;color:var(--muted);min-height:24px;max-width:940px}
+.stcap b{font-weight:900;color:var(--ink)}
+.dcap{margin-top:14px;height:0;overflow:hidden;transition:height .25s}
+.dcap.on{height:58px}
+.dcap-in{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:16px;padding:0 18px;height:58px;font-size:15.5px}
+.dcap-in .pr{flex:none;width:120px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.dcap-in .pr i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.dcap-in span{flex:1}
+@media(max-width:600px){.dcap.on{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;height:auto}.dcap-in{height:auto;min-height:58px;padding:10px 14px;font-size:14px}.dcap-in .pr{width:60px}}
+.trio{display:flex;gap:28px;justify-content:center;margin-top:26px;--sc:.8}
+@media(max-width:899px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin-left:-16px;margin-right:-16px;gap:16px;scrollbar-width:none}.trio::-webkit-scrollbar{display:none}}
+.tcol{flex:none;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.apill{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:999px;background:var(--cream);font-size:14px;font-weight:700;color:var(--ink-soft);margin-bottom:14px;max-width:calc(390px * var(--sc) + 20px);white-space:nowrap;overflow:hidden}
+.apill .mt{height:24px;padding:0 10px;border-radius:99px;background:var(--ring);color:#fff;font-size:12px;display:inline-flex;align-items:center;flex:none;font-weight:900}
+.apill .tx{overflow:hidden;text-overflow:ellipsis}
+.pbox{width:calc(390px * var(--sc));height:calc(844px * var(--sc));position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--sc));transform-origin:0 0;border-radius:58px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px rgba(30,30,20,.22),0 0 0 2px #2c2c2c inset}
+.tcol.ring .phone{box-shadow:0 30px 60px rgba(30,20,30,.22),0 0 0 6px var(--ring)}
+.tlab{margin-top:16px;text-align:center;max-width:calc(390px * var(--sc) + 10px);min-height:62px}
+.tlab b{display:block;text-transform:uppercase;letter-spacing:.14em;font-weight:900;font-size:12px;color:var(--ink)}
+.tlab span{display:block;font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ans{margin-top:10px;width:calc(390px * var(--sc));background:var(--cream);border-radius:16px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}
+.ans label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);background:var(--white);border-radius:10px;padding:5px 9px 4px;min-width:0}
+.ans select{font-size:13.5px;font-weight:900;color:var(--ink);padding:1px 0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23777' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 2px center no-repeat;width:100%;padding-right:14px;text-overflow:ellipsis}
+.finger{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(30,30,20,.35),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .38s var(--ease),top .38s var(--ease),transform .12s,opacity .2s}
+.finger.on{opacity:1}.finger.press{transform:scale(.72)}
+
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--cream);border-radius:16px;padding:22px 24px;cursor:pointer;transition:background .15s}
+.idea:hover{background:var(--cream2)}
+.idea:last-child{grid-column:1/-1}
+.idea .n{text-transform:uppercase;letter-spacing:.14em;font-weight:900;font-size:12px;color:var(--acc-d)}
+.idea h3{font-size:20px;font-weight:900;margin-top:4px;line-height:1.28;color:var(--ink)}
+.idea p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.idea .kept{font-size:13.5px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.qr{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;color:#fff;border-radius:20px;padding:30px 32px;margin-top:40px;flex-wrap:wrap;background:#151311 url(img/site-female2.jpg) center 35%/cover}
+.qr::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,13,12,.92) 0,rgba(15,13,12,.7) 60%,rgba(15,13,12,.45) 100%)}
+.qr>*{position:relative;z-index:2}
+.qr img.code{width:135px;height:135px;background:#fff;border-radius:12px;image-rendering:pixelated}
+.qr h3{font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.qr p{font-size:15.5px;color:rgba(255,255,255,.88);margin-top:4px;max-width:480px}
+.qr .demo{margin-left:auto}
+@media(max-width:1080px){.qr img.code{display:none}}
+@media(max-width:700px){.qr .demo{margin-left:0}}
+
+/* ---- inside the phone: the Asana Rebel paywall. Every internal class is ar- ---- */
+.scr{position:absolute;inset:12px;border-radius:46px;overflow:hidden;color-scheme:only light;
+  --c-bg:#FDFDFD; --c-card:#FFFFFF; --c-line:#E7E7EA; --c-ink:#1C1C1E; --c-ink2:#4A4A4F; --c-mute:#8C8C92; --c-grn:#43CB8D; --c-grnd:#1E9E66; --c-grns:#EAFBF1; --c-row:#F4F4F5;
+  background:var(--c-bg);color:var(--c-ink);font-family:'Lato',-apple-system,'Helvetica Neue',sans-serif;display:flex;flex-direction:column}
+.phone.dk .scr{color-scheme:only dark;--c-bg:#121314; --c-card:#1C1D1F; --c-line:#2C2D30; --c-ink:#F4F4F5; --c-ink2:#C8C8CC; --c-mute:#8E8E94; --c-grns:#173A2A; --c-row:#232427; --c-grnd:#5FDCA3}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;position:relative;z-index:6;color:var(--c-ink)}
+.sb.w{color:#fff}
+.sb.ov{position:absolute;left:0;right:0;top:0}
+.sb .isl{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;position:relative;z-index:4}
+.toast{position:absolute;left:50%;bottom:150px;transform:translateX(-50%) translateY(10px);background:rgba(28,28,30,.96);color:#fff;font:700 13.5px/1.3 'Lato',sans-serif;padding:10px 15px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:40;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.pulse{animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,203,141,.85)}100%{box-shadow:0 0 0 16px rgba(67,203,141,0)}}
+.phone.pulse{animation:pring 1.6s ease-out 2}
+@keyframes pring{0%{box-shadow:0 0 0 0 rgba(67,203,141,.9)}100%{box-shadow:0 0 0 26px rgba(67,203,141,0)}}
+.ar-tap{animation:tapme 1.8s ease-out infinite}
+@keyframes tapme{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+
+/* today: their paywall, as captured (blurred) */
+.ar-cap{position:relative;height:100%;background:#fff}
+.ar-cap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-today{position:absolute;left:16px;right:16px;top:330px;z-index:5;border:1.5px dashed rgba(28,28,30,.55);border-radius:12px;padding:9px 11px;text-align:center;font-size:12.5px;line-height:1.5;color:#1C1C1E;background:rgba(255,255,255,.94)}
+
+/* step 1: their Meta ad, as a Reel */
+.ar-ad{position:relative;height:100%;background:#000;color:#fff;font-family:-apple-system,'Lato',sans-serif}
+.ar-ad video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-ad .top{position:absolute;left:0;right:0;top:50px;z-index:3;display:flex;justify-content:space-between;padding:6px 18px;font-size:19px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.ar-ad .side{position:absolute;right:12px;bottom:200px;z-index:3;display:flex;flex-direction:column;gap:18px;align-items:center}
+.ar-ad .side svg{width:27px;height:27px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.ar-ad .bot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:60px 14px 26px;background:linear-gradient(0deg,rgba(0,0,0,.85) 30%,rgba(0,0,0,0))}
+.ar-ad .who{display:flex;align-items:center;gap:9px}
+.ar-ad .who img{width:32px;height:32px;border-radius:9px}
+.ar-ad .who b{font-size:14.5px;display:block;line-height:1.15}.ar-ad .who small{font-size:12px;opacity:.8}
+.ar-ad .cpt{font-size:13.5px;line-height:1.4;margin-top:9px;opacity:.95;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ar-ad .inst{margin-top:12px;width:100%;height:42px;border-radius:8px;background:rgba(255,255,255,.95);color:#111;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.ar-ad .inst small{font-size:12px;font-weight:500;color:#555}
+
+/* the paywall: their composition — photo on top, centred title, two plan cards side by side, green Continue docked */
+.ar-pw{display:flex;flex-direction:column;height:100%;background:var(--c-bg);position:relative}
+.ar-x{position:absolute;left:16px;top:56px;z-index:8;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.32);backdrop-filter:blur(6px)}
+.ar-x svg{width:16px;height:16px}
+.ar-hero{position:relative;height:262px;overflow:hidden;background:#222}
+.ar-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{0%{transform:scale(1.02)}100%{transform:scale(1.1) translateY(-6px)}}
+.ar-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)}
+.ar-prog{position:absolute;left:14px;right:14px;bottom:24px;z-index:2;display:flex;align-items:center;gap:10px;color:#fff}
+.ar-prog .gl{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c-grn);display:grid;place-items:center;font-size:10px;line-height:1.1;font-weight:900;text-align:center;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ar-prog .gl svg{width:20px;height:20px}
+.ar-prog small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.ar-prog b{display:block;font-size:16px;font-weight:900;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ar-dots{position:absolute;left:0;right:0;bottom:9px;z-index:2;display:flex;justify-content:center;gap:5px}
+.ar-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}.ar-dots i.on{background:#fff;width:16px;border-radius:3px}
+.ar-top{padding:16px 22px 0;text-align:center}
+.ar-kk{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:var(--c-grns);color:var(--c-grnd);padding:6px 9px;border-radius:7px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-top h2{font-size:24px;font-weight:900;line-height:1.14;margin-top:9px;text-wrap:balance}
+.ar-top h2 em{font-style:normal;color:var(--c-grnd)}
+.ar-top p{font-size:14px;color:var(--c-ink2);margin-top:6px;line-height:1.42;text-wrap:balance}
+.ar-proof{margin:12px 16px 0;border-radius:14px;background:var(--c-row);padding:10px 12px;display:flex;gap:11px;align-items:center}
+.ar-proof .big{flex:none;font-size:30px;font-weight:900;color:var(--c-grnd);line-height:1;letter-spacing:-.01em}
+.ar-proof .tx{font-size:12.5px;line-height:1.35;color:var(--c-ink2)}
+.ar-proof .tx b{color:var(--c-ink);font-weight:900}
+.ar-proof .tx small{display:block;color:var(--c-mute);font-size:11px;margin-top:2px}
+.ar-proof.ap .big{font-size:22px}
+.ar-proof .lau{flex:none;height:40px;width:auto;border-radius:6px}
+.phone.dk .ar-proof .lau{filter:invert(1) hue-rotate(180deg)}
+.ar-plans{margin:14px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-radius:16px;padding-top:9px}
+.ar-plan{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:16px 8px 12px;border-radius:14px;background:var(--c-card);border:2px solid var(--c-line);color:var(--c-ink);text-align:center;min-height:118px}
+.ar-plan.on{border-color:var(--c-grn);background:var(--c-grns)}
+.ar-plan .nm{font-size:14px;font-weight:900;letter-spacing:.02em}
+.ar-plan .pr{font-size:22px;font-weight:900;margin-top:2px}
+.ar-plan .pm{font-size:12px;color:var(--c-mute)}
+.ar-plan .pm b{color:var(--c-grnd);font-weight:900}
+.ar-plan .tg{position:absolute;left:50%;top:-11px;transform:translateX(-50%);font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--c-grn);color:#fff;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ar-plan .ck{position:absolute;right:7px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--c-grn);color:#fff;display:grid;place-items:center}
+.ar-plan .ck svg{width:10px;height:10px}
+.ar-save{margin:10px 16px 0;font-size:12px;color:var(--c-mute)}
+.ar-save .bar{display:flex;align-items:center;gap:8px;margin-top:5px}
+.ar-save .bar i{height:8px;border-radius:4px;background:var(--c-line);display:block}
+.ar-save .bar i.g{background:var(--c-grn)}
+.ar-save .bar span{white-space:nowrap;font-weight:700;color:var(--c-ink2)}
+.ar-all{margin:20px 16px 0}
+.ar-all h3{font-size:17px;font-weight:900;text-align:center}
+.ar-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ar-cats div{height:66px;border-radius:10px;background-size:cover;background-position:center}
+.ar-legal{margin:14px 18px 16px;font-size:11px;color:var(--c-mute);line-height:1.45;text-align:center}
+.ar-foot{padding:10px 16px 14px;background:var(--c-bg);border-top:1px solid var(--c-line)}
+.ar-cta{display:flex;align-items:center;justify-content:center;height:52px;border-radius:9px;background:var(--c-grn);color:#fff;font:900 16px/1 'Lato',sans-serif;width:100%;letter-spacing:.01em;transition:transform .1s,filter .1s}
+.ar-cta:active{transform:scale(.98);filter:brightness(.95)}
+.ar-help{font-size:12.5px;color:var(--c-mute);text-align:center;margin-top:8px;line-height:1.35;border-radius:8px}
+.ar-help b{color:var(--c-ink2);font-weight:700}
+.ar-links{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:var(--c-mute);margin-top:6px}
+
+/* in the app */
+.ar-app{position:relative;height:100%;background:#FBFBFB;overflow:hidden}
+.ar-app>img{position:absolute;left:0;right:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ar-app .ok{position:absolute;left:14px;right:14px;bottom:96px;z-index:3;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(30,158,102,.97);color:#fff;font-size:13px;line-height:1.38;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ar-app .ok.x{background:rgba(28,28,30,.96)}
+.ar-app .ok img{width:34px;height:34px;border-radius:9px;flex:none}
+.ar-app .ok b{display:block;font-size:14.5px}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <img class="logo-ar" src="img/logo-row-d.png" alt="asana rebel">
+  <span class="sep"></span><span class="lbl">Growth audit · by Adapty</span>
+  <div class="tabs"><button data-v="over" class="on">Overview</button><button data-v="pw">Prototype</button></div>
+  <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+</div></nav>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+  <header class="hero hero-frame">
+    <div class="hero-ph" aria-hidden="true"><div style="background-image:url(img/site-female2.jpg)"></div><div style="background-image:url(img/site-male.jpg)"></div></div>
+    <div class="bubs" id="bubs" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Growth audit · December 2026 · Prepared by Adapty</div>
+        <h1>They pick three goals. <em>Your paywall names none.</em></h1>
+        <p class="lead">Your onboarding asks what each member wants (lose weight, a tight and toned body, more energy, better sleep, healthy habits) and their height, weight and goal weight. Then every one of them meets the same paywall. We kept your photo on top, your two plan cards with the green badge and your green Continue button, and rebuilt it to open on the goal they picked and the promise of your ads, with your own user study at the decision point, at your App Store prices.</p>
+        <div class="cta-row">
+          <button class="btn-w" data-open="pw">Open the three paywalls</button>
+          <button class="btn-o" data-walk>▶ 30-second walkthrough</button>
+        </div>
+        <p class="byline">Built from your onboarding and paywall as screensdesign captured them, your App Store listing, asanarebel.com and your live ads in the Meta Ad Library.</p>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/ss3.jpg" style="left:0;top:70px;transform:rotate(-8deg)" alt="">
+        <img src="img/ss1.jpg" style="left:29%;top:6px;transform:rotate(-1deg);z-index:2" alt="">
+        <img src="img/ss7.jpg" style="left:58%;top:80px;transform:rotate(7deg)" alt="">
+        <img class="j" src="img/icon.jpg" alt="">
+      </div>
+    </div>
+  </header>
+
+  <div class="stats"><div class="wrap">
+    <div class="stat"><b><i>★</i> 4.7</b><span>from 74,900+ ratings on the US App Store, 60,000+ of them five stars</span></div>
+    <div class="stat"><b>81%</b><span>say they got tight &amp; toned, from a study of your users your own Meta ad cites</span></div>
+    <div class="stat"><b>16</b><span>onboarding screens before the paywall, and not one answer used on it</span></div>
+    <div class="stat"><b>$4.92</b><span>a month on the year: $58.99 on the App Store, ÷ 12</span></div>
+  </div></div>
+
+  <section class="sec"><div class="wrap about">
+    <div>
+      <div class="kick">What this is</div>
+      <h2 class="sec-h">We rebuilt your paywall around <b>the goal they just told you</b>.</h2>
+      <p class="sec-p">Adapty powers subscriptions for 30,000+ apps, so we see what moves purchases across the market. Nearly 500 apps build their paywalls and onboarding in Adapty Flow Builder, and millions of dollars in subscription revenue pass through it every month. For Asana Rebel we looked at one screen only: the paywall.</p>
+      <div class="flowp">
+        <div class="k2">Your paywall today</div>
+        <div><i>1</i><span>Gender, “Pick 3 or more goals”, height, weight, goal weight, fitness level, birthday, time, diet, your experts, “Building your plan”, terms, the tracking prompt. Then the paywall. <b>Kept: every question, and sign-up after the paywall.</b></span></div>
+        <div><i>2</i><span>A photo carousel on top, a title and a line under it. <b>In the rebuild: the photo and title follow the goal they picked, the line under it follows your ad.</b></span></div>
+        <div><i>3</i><span>Two plan cards side by side, the year selected with a green “Save 69%” badge. <b>Kept, with your user study above them and the year shown per month.</b></span></div>
+        <div><i>4</i><span>The green Continue button. <b>In the rebuild it names what they unlock and what it charges: “Unlock Everything · $58.99/year”.</b></span></div>
+        <div><i>5</i><span>The X. <b>Straight on to sign-up, as today. No second paywall.</b></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note"><h4><i>1</i>Your design, not ours</h4><p>Your #43CB8D green, the photo carousel, the side-by-side plan cards with the green badge, the 9px-radius Continue button and your category cards, cut from your App Store screenshots. Type is Lato, as on asanarebel.com. Your app is light, so Light is the default; Dark is our approximation. The goal bubbles in the header are your “Pick 3 or more goals” screen.</p></div>
+      <div class="note"><h4><i>2</i>Your prices, as the App Store lists them</h4><p>Your US listing has ten in-app purchases. The paywall’s “Save 69%” matches exactly one pair: “Unlock Everything 12 Months” at $58.99 against “Rebel Pro” at $15.99 a month, since 12 × $15.99 = $191.88 and $58.99 is 69% less. $58.99 ÷ 12 = $4.92 a month. No SKU is marked as a trial, so this build shows none, and no invented discount or timer.</p></div>
+      <div class="note"><h4><i>3</i>Two things we noticed</h4><p>Your tracking prompt comes on screen 16, after the whole quiz; we would move it to the opening screens so every install is attributed from the start. It is outside this paywall-only build. And your store also sells “Rebel Pro 3 Months” at $37.99: a natural middle card if you want to test three plans. The paywall capture was blurred, so tell us what you have already tested.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Your ads, from Atlas</div>
+    <h2 class="sec-h">Your ads already say what sells. <b>The paywall should say it too.</b></h2>
+    <p class="sec-p">Atlas has no ad creatives on file for Asana Rebel, so we went to the Meta Ad Library: about 24 ads are live today. They land on get.asanarebel.com, your web funnel; the in-app paywall meets everyone who installs from the App Store. These three make three different promises, and each one becomes a phone in the prototype, paired with a goal from your onboarding.</p>
+    <div class="entries" id="entries"></div>
+    <p class="asa">Ads from the Meta Ad Library, advertiser Asana Rebel and “Yaki Yoga with Asana Rebel”, active at the time of writing; copy as it ran, English under it is ours where the ad is not in English.</p>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">The five ideas</div>
+    <h2 class="sec-h">Ranked by what we would <b>test first</b>.</h2>
+    <p class="sec-p">Tap any of them to open that change on all three phones.</p>
+    <div class="list" id="list"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Potential outcome</div>
+    <h2 class="sec-h">Five changes to <b>the one screen every subscription passes through</b>.</h2>
+    <div class="outc">
+      <div class="osh">
+        <div class="k">Run together</div>
+        <h3>Their goal on the paywall, your own results under it, and a price that reads per month</h3>
+        <div class="nums"><div><b>+15–20%</b><span>purchases</span></div><div><b>+10–15%</b><span>ARPU</span></div></div>
+        <p class="cap">Each version runs as its own A/B test against today’s paywall, judged on revenue per paywall view.</p>
+      </div>
+      <div class="dos">
+        <div class="do"><div class="k">Do this week</div><h4>Pass the goal to the paywall</h4><p>Your onboarding already stores the goals they pick. Send the first one to Adapty as a user attribute, and an audience per goal opens its own paywall: its photo, its title, its result. Anyone without one sees today’s paywall. It goes live without an app release.</p></div>
+        <div class="do"><div class="k">Then</div><h4>Add the ad they came from</h4><p>Your attribution knows the campaign. The ad sets the line under the title: results, body and mind, or a few minutes on the mat.</p></div>
+        <div class="do"><div class="k">And measure</div><h4>Revenue per paywall view, by goal</h4><p>Adapty reports conversions, plan mix and refunds per goal, plan and storefront, so you see whether “Lose weight” takes the year and “Sleep better” takes the month.</p></div>
+      </div>
+    </div>
+    <div class="endcta"><button class="btn-k" data-open="pw">Open the prototype</button><a class="btn-l" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    <p class="foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for Asana Rebel. Today’s onboarding, paywall and screen order are from the screensdesign.com capture of Asana Rebel for iOS; the paywall frames there are blurred, so the layout is read from the frames and “Save 69%” and the two plans from the capture’s captions. 4.7 from 74,932 ratings (60,098 five stars), the in-app purchase list and the screenshots are from your US App Store listing, December 2026 (via AppMagic and the iTunes lookup); “Get Results in 4 Weeks”, “App of the Day, Apps We Love 2018–24” and “200k+ 5-star ratings” are from those screenshots. “Tight &amp; Toned 81%, More Energy 72%, Healthy Habits 63%” are from your Meta ad (Library ID 1118539777482948), which footnotes them as a study of Asana Rebel users. Program and track names (Energy Booster, Dreamy Forest, 14 Days Six Pack Challenge, Power Pyramid, Beginner Program) are from your App Store screenshots and the capture. 57 kg and 50 kg are the answers in the capture. Lato and the photos in this header are from asanarebel.com. Arithmetic: $58.99 ÷ 12 = $4.92; 12 × $15.99 = $191.88, so the year saves 69%. Ads are from the Meta Ad Library.</p>
+  </div></section>
+</div>
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-pw">
+  <div class="wrap pwv">
+    <div class="kick">Prototype · one paywall, three members</div>
+    <h1>Three goals, three ads. <b>One paywall opens on each.</b></h1>
+    <p class="sub">A member who saw the results ad and wants a tight and toned body, one who saw “body and mind” and wants healthy habits, one who saw Yaki Yoga and wants more energy. Same prices, same design. Tap the steps, or tap inside any phone to pick a plan, buy or close. Change the ad or the goal under a phone and its paywall rewrites itself.</p>
+    <div class="tools">
+      <div class="seg" id="theme"><button data-th="light" class="on">Light</button><button data-th="dark">Dark</button></div>
+      <div class="seg" id="lang"><button class="on">English</button></div>
+      <button class="wt" id="wt" data-walk>▶ 30-second walkthrough</button>
+    </div>
+    <div class="steps" id="steps">
+      <button data-st="today" class="td">Today</button><button data-st="ad">1 · The ad</button><button data-st="pw" class="on">2 · The paywall</button><button data-st="proof">3 · Your results</button><button data-st="plans">4 · Plans</button><button data-st="open">5 · In the app</button>
+    </div>
+    <p class="stcap" id="stcap"></p>
+    <div class="dcap" id="dcap"><div class="dcap-in"><span id="dtx"></span><div class="pr"><i id="dpr"></i></div></div></div>
+    <div class="trio" id="trio"></div>
+    <div class="ideas" id="ideas"></div>
+    <div class="qr">
+      <img class="code" src="img/qr.svg" alt="QR code to this prototype">
+      <div><h3>Try it on your phone</h3><p>Scan to open the three paywalls in your hand. Every screen is buildable in Adapty Flow Builder and testable against today’s.</p></div>
+      <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+function SV(d,w,fill){ return '<svg viewBox="0 0 24 24" fill="'+(fill||'none')+'" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+var XI=SV('<path d="M6 6l12 12M18 6 6 18"/>',2.4), CHECK=SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3.4);
+var HEART=SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',2), CMT=SV('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',2), SEND=SV('<path d="M22 3 11 13M22 3l-7 18-4-8-8-4z"/>',2);
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg>';
+var G={ theme:'light', step:'pw' };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* the six goals from “Pick 3 or more goals”; photos and programs from the capture and your App Store screenshots;
+   results from your own Meta ad (“When using Asana Rebel, people say”, study of Asana Rebel users) */
+var GOALS={
+  toned:{n:'Tight and toned body',img:'p-core',prog:'14 Days Six Pack Challenge',h:'Tight and toned, <em>in 4 weeks.</em>',st:['81%','say they got <b>tight &amp; toned</b>']},
+  energy:{n:'More energy every day',img:'p-energy',prog:'Energy Booster',h:'More energy, <em>every single day.</em>',st:['72%','say they have <b>more energy</b>']},
+  habits:{n:'Build healthy habits',img:'p-mat',prog:'Beginner Program · 10 min a day',h:'Healthy habits <em>that last.</em>',st:['63%','say they built <b>healthy habits</b>']},
+  lose:{n:'Lose weight',img:'p-pool',prog:'Goal weight · 57 → 50 kg',h:'From 57 to 50 kg. <em>Your plan is ready.</em>',st:null},
+  eff:{n:'Exercise more effectively',img:'p-look',prog:'Power Pyramid',h:'Train smarter. <em>Make every minute count.</em>',st:null},
+  sleep:{n:'Sleep better',img:'p-forest',prog:'Dreamy Forest · sleep music',h:'Sleep better, <em>starting tonight.</em>',st:null}
+};
+
+/* the three ads: Meta Ad Library, all active */
+var ADS={
+  off:{n:'The results ad',pill:'“Get 50% off now!”',ring:'#1E9E66',vid:'ad-off',kk:'From your ad · results in 4 weeks',
+    s:'Join the members in your results: workouts, meditations, sleep and recipes, all unlocked.',
+    cpt:'Get 50% off now! 😍 Get started today.', who:'Asana Rebel',
+    hook:'“After 6 months of Asana, I am in the best shape of my life. Just turned fifty, I feel fantastic!”', en:'Copy: “Get 50% off now! 😍 Get started today.” Ends on: Tight & Toned 81%, More Energy 72%, Healthy Habits 63%.',
+    meta:'Meta · English · since Nov 18, 2026 · 60s · active', promise:'Visible results, in members’ own words, with the numbers to back them.'},
+  mind:{n:'Body and mind',pill:'“Body and mind, in one app”',ring:'#3A6EA5',vid:'ad-mind',kk:'From your ad · body and mind, in one app',
+    s:'Exercise, nutrition, mindfulness and sleep. All in one app.',
+    cpt:'La plupart des applis séparent le corps et l’esprit. Asana Rebel les relie : exercice, nutrition, pleine conscience et sommeil, pour une expérience de vie saine à 360°. Tout dans une seule app.', who:'Asana Rebel',
+    hook:'“La plupart des applis séparent le corps et l’esprit.”', en:'“Most apps separate body and mind. Asana Rebel connects them: exercise, nutrition, mindfulness and sleep, a 360° healthy life. All in one app.”',
+    meta:'Meta · France · since Sep 30, 2024 · 30s · active', promise:'One app for the whole of a healthy life, not one more workout plan.'},
+  yoga:{n:'Yaki Yoga',pill:'“Yoga at your own pace”',ring:'#B86A3C',vid:'ad-yoga',kk:'From your ad · yoga at your own pace',
+    s:'A few minutes on the mat, at home or anywhere. Start simple, go at your own pace.',
+    cpt:'Qualche minuto sul tappetino per schiarirti le idee – a casa, all’aperto, ovunque tu sia. Inizia con qualcosa di semplice e segui i tuoi ritmi con Asana Rebel.', who:'Yaki Yoga with Asana Rebel',
+    hook:'“Qualche minuto sul tappetino per schiarirti le idee.”', en:'“A few minutes on the mat to clear your head, at home, outdoors, wherever you are. Start with something simple and follow your own rhythm.”',
+    meta:'Meta · Italy · Yaki Yoga with Asana Rebel · since Dec 1, 2026 · 42s · active', promise:'Gentle, short, at home: yoga that fits the day you have.'}
+};
+
+/* prices: App Store “Unlock Everything 12 Months” $58.99 and “Rebel Pro” $15.99; per month and saving: our arithmetic */
+var PR={y:['12 months','$58.99','$4.92','SAVE 69%'],m:['1 month','$15.99','$15.99','']};
+var CTA={y:'$58.99/year',m:'$15.99/month'};
+
+/* the three phones */
+var PH=[
+  {ad:'off',goal:'toned',lab:['The results ad','Saw “Get 50% off now!”. Picked a tight and toned body']},
+  {ad:'mind',goal:'habits',lab:['Body and mind','Saw “body and mind, in one app”. Picked healthy habits']},
+  {ad:'yoga',goal:'energy',lab:['At your own pace','Saw Yaki Yoga. Picked more energy every day']}
+];
+var COL=PH.map(function(){ return {}; });
+function initCol(i,keep){ var c=COL[i], p=PH[i]; if(!keep||!c.ad){ c.ad=p.ad; c.goal=p.goal; } c.pl='y'; c.scr=c.scr||'pw'; return c; }
+PH.forEach(function(p,i){ initCol(i); });
+
+var TCAP={
+  today:'<b>Today.</b> Your paywall as screensdesign captured it, blurred past its layout: a photo carousel, a title, two plan cards with “Save 69%”, a green Continue. It comes after 16 onboarding screens, the same for every member.',
+  ad:'<b>Step 1.</b> Where the member starts: one of your live Meta ads, as a Reel. Tap “Learn more”. Your onboarding runs unchanged, then the paywall.',
+  pw:'<b>Step 2. Proposed:</b> the photo and title follow the goal they picked, the line under it follows the ad, and the program they will start sits on the photo.',
+  proof:'<b>Step 3. Proposed:</b> your own user study at the decision point, matched to their goal: 81% tight &amp; toned, 72% more energy, 63% healthy habits.',
+  plans:'<b>Step 4. Proposed:</b> your two cards, the year at $4.92 a month against $15.99, and a button that names what it unlocks and charges.',
+  open:'<b>Step 5.</b> The button opens Apple’s sheet, then sign-up and the app. The X goes on to sign-up too. No second paywall.'
+};
+
+function sb(w,ov){ return '<div class="sb'+(w?' w':'')+(ov?' ov':'')+'"><span>9:41</span><i class="isl"></i><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="14" height="8" rx="2" fill="currentColor"/></svg></span></div>'; }
+
+function scrToday(){
+  return '<div class="ar-cap"><img src="img/today.jpg" alt="Asana Rebel paywall as captured">'+
+    '<div class="ar-today" data-act="tnext">Today, as captured: the same paywall for every member, whatever goal they picked and whatever ad they saw.</div></div>'; }
+
+function scrAd(i){ var A=ADS[COL[i].ad];
+  return '<div class="ar-ad"><video src="img/'+A.vid+'.mp4" poster="img/'+A.vid+'.jpg" autoplay muted loop playsinline></video>'+sb(1,1)+
+    '<div class="top"><span>Reels</span><span style="font-size:15px;opacity:.9">Sponsored</span></div>'+
+    '<div class="side">'+HEART+CMT+SEND+'</div>'+
+    '<div class="bot"><div class="who"><img src="img/icon.jpg" alt=""><div><b>'+esc(A.who)+'</b><small>Sponsored</small></div></div><div class="cpt">'+esc(A.cpt)+'</div>'+
+    '<button class="inst ar-tap" data-act="get"><span>Learn more</span><small>get.asanarebel.com</small></button></div></div>'; }
+
+function proofHTML(c){ var g=GOALS[c.goal];
+  if(g.st) return '<div class="ar-proof" data-hl="proof"><span class="big">'+g.st[0]+'</span><span class="tx">of Asana Rebel members '+g.st[1]+'<small>Your own study of Asana Rebel users · ★ 4.7 from 74,900+ ratings</small></span></div>';
+  return '<div class="ar-proof ap" data-hl="proof"><img class="lau" src="img/aotd.jpg" alt="App of the Day, Apps We Love 2018–24"><span class="tx"><b>★ 4.7</b> from 74,900+ ratings<small>App of the Day · Apps We Love 2018–24</small></span></div>'; }
+
+function planHTML(c,k){ var P=PR[k], on=c.pl===k;
+  return '<button class="ar-plan'+(on?' on':'')+'" data-act="plan" data-p="'+k+'">'+(P[3]?'<span class="tg">'+P[3]+'</span>':'')+(on?'<span class="ck">'+CHECK+'</span>':'')+'<span class="nm">'+P[0]+'</span><span class="pr">'+P[1]+'</span><span class="pm">'+(k==='y'?'<b>$4.92</b> / month':'$15.99 / month')+'</span></button>'; }
+
+function scrPW(i){
+  var c=COL[i], A=ADS[c.ad], g=GOALS[c.goal];
+  return '<div class="ar-pw"><button class="ar-x" data-act="x" aria-label="Close">'+XI+'</button><div class="scr-body">'+
+    '<div class="ar-hero" data-hl="art"><img src="img/'+g.img+'.jpg" alt="">'+sb(1,1)+'<div class="ar-prog"><span class="gl">'+PLAY+'</span><span><small>Your goal · '+esc(g.n)+'</small><b>'+esc(g.prog)+'</b></span></div><div class="ar-dots"><i class="on"></i><i></i><i></i><i></i></div></div>'+
+    '<div class="ar-top" data-hl="head"><span class="ar-kk">'+esc(A.kk)+'</span><h2>'+g.h+'</h2><p>'+esc(A.s)+'</p></div>'+
+    proofHTML(c)+
+    '<div class="ar-plans" data-hl="plans">'+planHTML(c,'y')+planHTML(c,'m')+'</div>'+
+    '<div class="ar-save" data-hl="save">A year, paid monthly, vs. the 12-month plan<div class="bar"><i style="width:62%"></i><span>12 × $15.99 = $191.88</span></div><div class="bar"><i class="g" style="width:19%"></i><span>$58.99, 69% less</span></div></div>'+
+    '<div class="ar-all"><h3>Everything, in one app</h3><div class="ar-cats"><div style="background-image:url(img/c-exercise.jpg)"></div><div style="background-image:url(img/c-challenges.jpg)"></div><div style="background-image:url(img/c-sleep.jpg)"></div><div style="background-image:url(img/c-nutrition.jpg)"></div></div></div>'+
+    '<div class="ar-legal">Renews automatically unless cancelled at least 24 hours before the end of the current period. Cancel anytime in your App Store settings.</div></div>'+
+    '<div class="scr-foot ar-foot"><button class="ar-cta" data-act="buy" data-hl="cta">Unlock Everything · '+CTA[c.pl]+'</button><div class="ar-help" data-hl="help"><b>Workouts, meditation, sleep, recipes.</b> Cancel anytime.</div><div class="ar-links"><span>Restore</span><span>Terms</span><span>Privacy</span></div></div></div>';
+}
+
+function scrApp(i,mode){ var c=COL[i], g=GOALS[c.goal];
+  var ok=mode==='open'?'<div class="ok"><img src="img/icon.jpg" alt=""><div><b>Everything is unlocked</b>'+esc(CTA[c.pl])+' · after sign-up, your plan starts with '+esc(g.prog.split(' · ')[0])+'.</div></div>'
+    :'<div class="ok x"><img src="img/icon.jpg" alt=""><div><b>Closed straight on to sign-up</b>No second paywall. Your free workouts stay open.</div></div>';
+  return '<div class="ar-app"><img src="img/app-explore.jpg" alt="">'+ok+'</div>'; }
+
+function stepScr(st){ return (st==='plans'||st==='proof')?'pw':st; }
+function phoneHTML(i){
+  var c=COL[i], s=c.scr, inner;
+  if(s==='today') inner=scrToday(i); else if(s==='ad') inner=scrAd(i); else if(s==='open'||s==='closed') inner=scrApp(i,s); else inner=scrPW(i);
+  return '<div class="phone'+(G.theme==='dark'?' dk':'')+'"><section class="scr" data-s="'+s+'">'+inner+'<div class="toast"></div></section></div>';
+}
+function drawCol(i,keep){
+  var box=$('#trio .tcol[data-i="'+i+'"] .pbox'); if(!box) return;
+  var ph=box.querySelector('.phone'), b=box.querySelector('.scr-body'), y=b?b.scrollTop:0;
+  var tmp=document.createElement('div'); tmp.innerHTML=phoneHTML(i);
+  if(ph) box.replaceChild(tmp.firstChild,ph); else box.insertBefore(tmp.firstChild,box.firstChild);
+  if(keep){ var nb=box.querySelector('.scr-body'); if(nb) nb.scrollTop=y; }
+  var pt=$('#trio .tcol[data-i="'+i+'"] .apill .tx'); if(pt) pt.textContent=pillText(i);
+  var col=$('#trio .tcol[data-i="'+i+'"]'); if(col) col.style.setProperty('--ring',ADS[COL[i].ad].ring);
+}
+function go(i,s){ COL[i].scr=s; drawCol(i); }
+function pillText(i){ var c=COL[i]; return ADS[c.ad].pill+' · '+GOALS[c.goal].n.toLowerCase(); }
+function opts(o,v,f){ return Object.keys(o).map(function(k){ return '<option value="'+k+'"'+(k===String(v)?' selected':'')+'>'+esc(f(o[k]))+'</option>'; }).join(''); }
+function ansHTML(i){ var c=COL[i];
+  return '<div class="ans" data-ans="'+i+'"><label>Came from<select data-k="ad">'+opts(ADS,c.ad,function(a){ return a.n; })+'</select></label><label>First goal<select data-k="goal">'+opts(GOALS,c.goal,function(g){ return g.n; })+'</select></label></div>'; }
+function syncAns(i){ var a=$('#trio [data-ans="'+i+'"]'); if(!a) return; $$('select',a).forEach(function(s){ s.value=COL[i][s.dataset.k]; }); }
+document.addEventListener('change',function(e){
+  var s=e.target.closest('[data-ans] select'); if(!s) return; var i=+s.closest('[data-ans]').dataset.ans; COL[i][s.dataset.k]=s.value;
+  if(COL[i].scr!=='pw') COL[i].scr='pw'; drawCol(i);
+  var b=$('#trio .tcol[data-i="'+i+'"] .scr-body'); if(b) b.scrollTop=0;
+  $$('#trio .tcol[data-i="'+i+'"] [data-hl=head]').forEach(pulseEl);
+  if(s.dataset.k==='goal') $$('#trio .tcol[data-i="'+i+'"] [data-hl=art]').forEach(pulseEl);
+});
+
+function renderTrio(){
+  $('#trio').innerHTML=PH.map(function(p,i){
+    return '<div class="tcol" data-i="'+i+'" style="--ring:'+ADS[COL[i].ad].ring+'"><div class="apill"><span class="mt">Meta ad</span><span class="tx">'+pillText(i)+'</span></div><div class="pbox"><i class="finger"></i></div><div class="tlab"><b>'+p.lab[0]+'</b><span>'+p.lab[1]+'</span></div>'+ansHTML(i)+'</div>';
+  }).join('');
+  PH.forEach(function(p,i){ drawCol(i); });
+}
+function paintSteps(){ $$('#steps button').forEach(function(b){ b.classList.toggle('on',b.dataset.st===G.step); }); $('#stcap').innerHTML=TCAP[G.step]||''; $$('#trio .tcol').forEach(function(t){ t.classList.toggle('ring',G.step!=='today'); }); }
+function offTop(el,b){ var y=0; while(el&&el!==b){ y+=el.offsetTop; el=el.offsetParent; } return y; }
+var STOFF={proof:['[data-hl=proof]',140],plans:['[data-hl=plans]',40]};
+function setStep(st,keep){ G.step=st; PH.forEach(function(p,i){ initCol(i,keep); COL[i].scr=stepScr(st); }); paintSteps(); PH.forEach(function(p,i){ drawCol(i); syncAns(i); });
+  if(STOFF[st]) PH.forEach(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(STOFF[st][0],box); if(b&&el) b.scrollTop=Math.max(0,offTop(el,b)-STOFF[st][1]); }); }
+function toast(i,m){ var e=$('#trio .tcol[data-i="'+i+'"] .toast'); if(!e) return; e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('show'); },2200); }
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t) return; var col=t.closest('.tcol'); if(!col) return;
+  var i=+col.dataset.i, c=COL[i], a=t.dataset.act;
+  if(a==='get'){ go(i,'pw'); toast(i,'Installed · your onboarding runs as today'); pulseAll1(i,'head'); }
+  else if(a==='plan'){ c.pl=t.dataset.p; drawCol(i,true); toast(i,c.pl==='y'?'12 months: $4.92 a month, $58.99 a year':'1 month: $15.99 a month'); }
+  else if(a==='tnext'){ toast(i,'Today: the same paywall for every goal'); }
+  else if(a==='buy'){ toast(i,'Apple’s purchase sheet opens here'); clearTimeout(c.bt); c.bt=setTimeout(function(){ if(c.scr!=='pw') return; go(i,'open'); },1500); }
+  else if(a==='x'){ go(i,'closed'); }
+});
+function pulseAll1(i,hl){ setTimeout(function(){ $$('#trio .tcol[data-i="'+i+'"] [data-hl="'+hl+'"]').forEach(pulseEl); },60); }
+
+function fit(){ var w=document.documentElement.clientWidth||innerWidth; if(w<300) w=Math.max(w,(screen&&screen.width)||390,320); var sc=w>=1240?0.8:w>=900?(w-160)/(3*390):(w-48)/390; sc=Math.min(0.8,Math.max(0.42,sc)); $('#trio').style.setProperty('--sc',sc.toFixed(3)); }
+
+/* ---- the five ideas ---- */
+var IDEAS=[
+  {t:'Open the paywall on the goal they just picked',p:'Your onboarding asks for three or more goals, then height, weight and goal weight, and the paywall uses none of it. Let the first goal set the title and the photo: “Tight and toned, in 4 weeks.”, “More energy, every single day.”, “From 57 to 50 kg. Your plan is ready.” The line under it follows the ad they came from, in your ads’ own words.',o:'CR +15–20%',u:'expected',st:'pw',hl:'head',kept:'Kept: your photo on top, the centred title and every onboarding question. A member with no goal sees today’s title.'},
+  {t:'Put your own results where they decide',p:'Your Meta ad ends on a study of your users: Tight & Toned 81%, More Energy 72%, Healthy Habits 63%. The paywall carries none of it. Show the number that matches their goal right above the plans, and for goals the study does not cover, your 4.7 stars and App of the Day.',o:'CR +12–18%',u:'expected',st:'proof',hl:'proof',kept:'Kept: the numbers exactly as your ad states them, and its footnote. Nothing added.'},
+  {t:'Show what the year costs a month',p:'Your cards show the year at $58.99 with “Save 69%”, but not what that is a month. Put “$4.92 / month” on the card, and under the cards the year paid monthly, 12 × $15.99 = $191.88, against $58.99. The badge stops being a claim and becomes arithmetic they can check.',o:'CR +5–15%',u:'expected · ARPU +10–15%',st:'plans',hl:'save',kept:'Kept: your two cards side by side and the green “Save 69%” badge.'},
+  {t:'Put the program they will start on the photo',p:'Today the photo carousel is general. Let it show the program for their goal, with its name on it: 14 Days Six Pack Challenge for a tight and toned body, Energy Booster for more energy, Dreamy Forest for better sleep, their 57 → 50 kg for weight loss. The paywall shows what they get first, not just that they pay.',o:'CR +5–10%',u:'expected · ARPU +2–5%',st:'pw',hl:'art',kept:'Kept: the full-width photo, its dots, and photos and programs from your own app.'},
+  {t:'Make the button say what they unlock and what it costs',p:'Your button reads “Continue”. Your store calls the year “Unlock Everything 12 Months”. Let the button follow the selected card: “Unlock Everything · $58.99/year” or “Unlock Everything · $15.99/month”, with one line under it: “Workouts, meditation, sleep, recipes. Cancel anytime.”',o:'CR +3–8%',u:'expected · ARPU +1–3%',st:'plans',hl:'cta',kept:'Kept: your green button, full width, docked under the scroll.'}
+];
+function ideaRow(d){ return '<div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><span class="see">See it on the phones →</span></div>'; }
+$('#ideas').innerHTML=IDEAS.map(function(d,i){ return '<div class="idea" data-idea="'+i+'"><div class="n">Idea '+(i+1)+' of 5</div><h3>'+d.t+'</h3><p>'+esc(d.p)+'</p>'+ideaRow(d)+'<div class="kept">'+esc(d.kept)+'</div></div>'; }).join('');
+$('#list').innerHTML=IDEAS.map(function(d,i){ return '<div class="it" data-idea="'+i+'"><div class="em">0'+(i+1)+'</div><div><h3>'+d.t+'</h3><p>'+esc(d.p)+'</p>'+ideaRow(d)+'</div></div>'; }).join('');
+
+/* your ads: three Meta Reels, each opening a phone */
+var ENC=['off','mind','yoga'];
+var REB={off:'“Tight and toned, in 4 weeks.” with 81% of members saying they got there, right above the plans.',mind:'“Healthy habits that last.” and “Exercise, nutrition, mindfulness and sleep. All in one app.”, your category cards under the plans.',yoga:'“More energy, every single day.”, Energy Booster on the photo, and “a few minutes on the mat” under the title.'};
+$('#entries').innerHTML=ENC.map(function(k,i){ var A=ADS[k]; return '<div class="ent" role="button" tabindex="0" data-phone="'+i+'"><div class="pv"><video src="img/'+A.vid+'.mp4" poster="img/'+A.vid+'.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Meta · Reels</span><div class="bot"><img src="img/icon.jpg" alt=""><div><b>'+esc(A.who)+'</b><small>Sponsored</small></div><span class="in">Learn more</span></div></div>'+
+  '<img class="strip" src="img/'+A.vid+'-strip.jpg" alt="">'+
+  '<h4>'+esc(A.hook)+'<small>'+esc(A.en)+'</small></h4><div class="meta">'+esc(A.meta)+'</div><dl><dt>The promise</dt><dd>'+esc(A.promise)+'</dd><dt>Today</dt><dd>16 onboarding screens, then the same paywall as everyone.</dd><dt>In the rebuild</dt><dd>'+esc(REB[k])+'</dd></dl><u>Open its paywall</u></div>'; }).join('');
+
+function pulseEl(el){ if(!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+function toTrio(){ var t=$('#trio'); if(!t) return; var y=t.getBoundingClientRect().top+scrollY-(innerWidth<900?84:Math.max(84,(innerHeight-t.offsetHeight)/2)); window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); }
+var HLOFF={head:120,art:0,proof:140,plans:40,save:120,cta:0};
+function showIdea(n){
+  var d=IDEAS[n]; stopWalk(); showView('pw'); setStep(d.st);
+  setTimeout(function(){
+    toTrio();
+    if(d.hl!=='cta') $$('#trio [data-hl="'+d.hl+'"]').forEach(function(el){ var b=el.closest('.scr-body'); if(b) b.scrollTop=Math.max(0,offTop(el,b)-(HLOFF[d.hl]||0)); });
+    pulseAll(d.hl); if(d.hl==='cta') pulseAll('help'); if(d.hl==='save') pulseAll('plans');
+  },80);
+}
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-idea]'); if(c) showIdea(+c.dataset.idea); });
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-phone]'); if(!c) return; var i=+c.dataset.phone; stopWalk(); showView('pw'); setStep('ad');
+  setTimeout(function(){ toTrio(); var col=$('#trio .tcol[data-i="'+i+'"]'); col.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); pulseEl($('.phone',col)); },80); });
+
+/* ---- views ---- */
+function showView(v){ $$('.view').forEach(function(x){ x.classList.remove('on'); }); $('#view-'+v).classList.add('on'); $$('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v!=='pw') stopWalk();
+  var q=new URLSearchParams(location.search); q.delete('open'); q.delete('step'); if(v==='pw') q.set('view','proto'); else q.delete('view'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); scrollTo(0,0); fit(); }
+$$('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.v); }); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.open); }); });
+$$('#steps button').forEach(function(b){ b.addEventListener('click',function(){ stopWalk(); setStep(b.dataset.st,true); }); });
+$$('#theme button').forEach(function(b){ b.addEventListener('click',function(){ G.theme=b.dataset.th; $$('#theme button').forEach(function(x){ x.classList.toggle('on',x===b); }); $$('#trio .phone').forEach(function(p){ p.classList.toggle('dk',G.theme==='dark'); }); }); });
+
+/* ---- the 30-second walkthrough: drives the real phones ---- */
+var walk={on:false,tok:0};
+function wait(ms,tk){ return new Promise(function(res,rej){ setTimeout(function(){ tk===walk.tok?res():rej('stop'); },ms); }); }
+function cap(t,p){ $('#dtx').textContent=t; $('#dpr').style.width=p+'%'; }
+async function tap(i,sel,tk){
+  var col=$('#trio .tcol[data-i="'+i+'"]'), box=$('.pbox',col), el=$(sel,box), f=$('.finger',box); if(!el) return;
+  var b=box.getBoundingClientRect(), r=el.getBoundingClientRect();
+  f.classList.add('on'); f.style.left=(r.left-b.left+r.width/2)+'px'; f.style.top=(r.top-b.top+r.height/2)+'px';
+  await wait(380,tk); f.classList.add('press'); await wait(120,tk); f.classList.remove('press'); el.click(); await wait(160,tk);
+}
+async function scrollAll(sel,off,tk){ var bs=PH.map(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(sel,box); return b&&el?[b,b.scrollTop,Math.max(0,offTop(el,b)-off)]:null; }).filter(Boolean), t0=performance.now();
+  while(true){ var k=Math.min(1,(performance.now()-t0)/600), e=1-Math.pow(1-k,3); bs.forEach(function(x){ x[0].scrollTop=x[1]+(x[2]-x[1])*e; }); if(k>=1) break; await wait(16,tk); } }
+function pulseAll(hl){ $$('#trio [data-hl="'+hl+'"]').forEach(pulseEl); }
+function setSel(i,k,v){ var s=$('#trio .tcol[data-i="'+i+'"] [data-k='+k+']'); s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); }
+async function startWalk(){
+  stopWalk(); var tk=++walk.tok; walk.on=true; showView('pw'); $('#dcap').classList.add('on'); $('#wt').classList.add('on'); $('#wt').textContent='■ Stop walkthrough';
+  var t0=performance.now();
+  try{
+    setStep('ad'); toTrio();
+    cap('Three members, three of your live Meta ads: results, body and mind, yoga at your own pace.',8); await wait(2600,tk);
+    await tap(0,'[data-act=get]',tk); go(1,'pw'); go(2,'pw');
+    cap('Your onboarding runs as today. Then the paywall opens on the goal each one picked.',20); pulseAll('head'); await wait(2400,tk);
+    cap('The photo shows the program they will start: Six Pack Challenge, Beginner Program, Energy Booster.',30); pulseAll('art'); await wait(2100,tk);
+    await scrollAll('[data-hl=proof]',140,tk);
+    cap('Your own study, matched to their goal: 81% tight & toned, 63% healthy habits, 72% more energy.',44); pulseAll('proof'); await wait(2400,tk);
+    setSel(1,'goal','lose'); await wait(600,tk);
+    cap('Change the goal and the paywall follows: “From 57 to 50 kg. Your plan is ready.”',56); await wait(2000,tk);
+    await scrollAll('[data-hl=plans]',40,tk);
+    cap('Your two cards. The year reads $4.92 a month, against 12 × $15.99 = $191.88.',70); pulseAll('plans'); pulseAll('save'); await wait(2200,tk);
+    await tap(2,'[data-p=m]',tk);
+    cap('The button names what it unlocks and what it charges, whichever card is picked.',84); pulseAll('cta'); await wait(1800,tk);
+    cap('One tap to Apple’s sheet. The X goes on to sign-up. No second paywall.',96); await tap(1,'[data-act=x]',tk); await wait(300,tk); await tap(0,'[data-act=buy]',tk); await wait(1900,tk);
+    cap('That’s the paywall. Every part of it buildable in Flow Builder.',100); console.log('walkthrough ms',Math.round(performance.now()-t0));
+    await wait(1000,tk); stopWalk(); setStep('pw');
+  }catch(e){}
+}
+function stopWalk(){ if(!walk.on) return; walk.on=false; walk.tok++; $('#dcap').classList.remove('on'); $('#wt').classList.remove('on'); $('#wt').textContent='▶ 30-second walkthrough'; $$('.finger').forEach(function(f){ f.classList.remove('on'); }); }
+$$('[data-walk]').forEach(function(b){ b.addEventListener('click',function(){ if(walk.on&&b.id==='wt'){ stopWalk(); return; } startWalk(); }); });
+document.addEventListener('pointerdown',function(e){ if(!walk.on||!e.isTrusted) return; if(e.target.closest('#wt')) return; if(e.target.closest('#trio,#steps,#theme,.tabs,.nav')) stopWalk(); },true);
+
+/* hero: your “Pick 3 or more goals” bubbles, drifting across the photo */
+(function(){
+  var B=[['Lose weight',1,22,10,90],['Tight and toned body',0,34,13,96],['Exercise more effectively',1,47,9,96],['Build healthy habits',0,60,13,92],['More energy every day',1,73,9,96],['Sleep better',0,86,12,88]], h='';
+  B.forEach(function(b,n){ h+='<span class="bub" style="--b:'+(b[1]?'#43CB8D':'#FDFDFD')+';--t:'+(b[1]?'#fff':'#1C1C1E')+';--s:'+b[4]+'px;left:'+b[2]+'%;top:'+b[3]+'%;--d:'+(3.4+n*.5)+'s;">'+b[0]+'</span>'; });
+  $('#bubs').innerHTML=h;
+})();
+
+renderTrio(); fit(); paintSteps(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('pageshow',fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+(function(){ var q=new URLSearchParams(location.search), st=q.get('step'); if(q.get('view')==='proto'||q.get('open')==='proto') showView('pw'); if(st) setStep(st); })();
+</script>
+<script>
+/* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
+var BUILD='b1';
+fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+  var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
+}).catch(function(){});
+</script>
+</body>
+</html>
